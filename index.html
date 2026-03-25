@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <title>Complete Top-Down Solar System</title>
+    <style>
+        /* 1. అంతరిక్షం (Space) సెటప్ */
+        body {
+            margin: 0;
+            height: 100vh;
+            background-image: url('space4.jpeg');
+             
+    background-size: cover;          /* స్క్రీన్ మొత్తం నిండేలా చేస్తుంది */
+    background-position: center;     /* ఇమేజ్ మధ్యలో ఉండేలా చేస్తుంది */
+    background-repeat: no-repeat;    /* ఇమేజ్ రిపీట్ అవ్వకుండా చేస్తుంది */
+    background-attachment: fixed;
+    
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+
+        /* 2. సూర్యుడు (The Sun) */
+        .sun {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle, #ffcc00, #ff8800);
+            border-radius: 50%;
+            box-shadow: 0 0 50px #ff8800;
+            z-index: 10;
+        }
+
+        /* 3. కక్ష్యల (Orbits) కామన్ స్టైల్ */
+        .orbit {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        /* 4. గ్రహాల (Planets) కామన్ స్టైల్ */
+        .planet {
+            position: absolute;
+            top: 50%;
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* 5. గ్రహాల వివరాలు (Distance, Size & Speed) */
+
+        /* Mercury - అతివేగంగా */
+        .mercury-orbit { width: 120px; height: 120px; animation: spin 4s linear infinite; }
+        .mercury { width: 10px; height: 10px; background: #A5A5A5; left: -3px; }
+
+        /* Venus */
+        .venus-orbit { width: 170px; height: 170px; animation: spin 8s linear infinite; }
+        .venus { width: 12px; height: 12px; background: #E3BB76; left: -6px; }
+
+        /* Earth */
+        .earth-orbit { width: 230px; height: 230px; animation: spin 12s linear infinite; }
+        .earth { width: 15px; height: 15px; background: #2271b3; left: -6.5px; box-shadow: 0 0 8px #2271b3; }
+
+        /* Mars */
+        .mars-orbit { width: 300px; height: 300px; animation: spin 18s linear infinite; }
+        .mars { width: 12px; height: 12px; background: #e27b58; left: -5px; }
+
+        /* Jupiter - అతిపెద్ద గ్రహం */
+        .jupiter-orbit { width: 420px; height: 420px; animation: spin 30s linear infinite; }
+        .jupiter { width: 34px; height: 34px; background: #D39C7E; left: -17px; }
+
+        /* Saturn - దీనికి వలయాలు (Rings) కూడా ఉన్నాయి */
+        .saturn-orbit { width: 540px; height: 540px; animation: spin 45s linear infinite; }
+        .saturn { width: 28px; height: 28px; background: #c5ab6e; left: -14px; border: 3px solid rgba(255,255,255,0.2); }
+
+        /* Uranus */
+        .uranus-orbit { width: 650px; height: 650px; animation: spin 60s linear infinite; }
+        .uranus { width: 20px; height: 20px; background: #b5e1e1; left: -10px; }
+
+        /* Neptune - చాలా నెమ్మదిగా */
+        .neptune-orbit { width: 750px; height: 750px; animation: spin 80s linear infinite; }
+        .neptune { width: 19px; height: 19px; background: #6081ff; left: -9.5px; }
+
+        /* రొటేషన్ యానిమేషన్ */
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        h1 { position: absolute; top: 10px; color: white; font-weight: 200; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <h1>SOLAR SYSTEM</h1>
+
+    <div class="sun"></div>
+
+    <div class="orbit mercury-orbit"><div class="planet mercury"></div></div>
+    <div class="orbit venus-orbit"><div class="planet venus"></div></div>
+    <div class="orbit earth-orbit"><div class="planet earth"></div></div>
+    <div class="orbit mars-orbit"><div class="planet mars"></div></div>
+    <div class="orbit jupiter-orbit"><div class="planet jupiter"></div></div>
+    <div class="orbit saturn-orbit"><div class="planet saturn"></div></div>
+    <div class="orbit uranus-orbit"><div class="planet uranus"></div></div>
+    <div class="orbit neptune-orbit"><div class="planet neptune"></div></div>
+
+</body>
+</html>
